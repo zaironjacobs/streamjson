@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "streamjson"
-version = "1.0.4"
+version = "1.0.5"
 description = "Send objects or arrays to a JSON file using a stream. Read objects from a JSON file using a stream."
 readme = "README.md"
 keywords = ["json", "stream", "write", "file", "read", "objects", "arrays"]
@@ -40,7 +40,7 @@ test = [
 
 [project.urls]
 homepage = "https://github.com/zaironjacobs/streamjson"
-download = "https://github.com/zaironjacobs/streamjson/archive/v1.0.4.tar.gz"
+download = "https://github.com/zaironjacobs/streamjson/archive/v1.0.5.tar.gz"
 
 [tool.setuptools.packages.find]
 where = [""]
