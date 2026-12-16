@@ -1,5 +1,5 @@
-import os
 import json
+import os
 
 import pytest
 
@@ -20,40 +20,49 @@ class TestStreamJSON:
                 writer.send(person)
 
         with open(tmp_json_file, "r") as file:
-            expected = persons
-            result = json.load(file)
+            actual = json.load(file)
 
-            assert expected == result
+        expected = persons
+
+        assert actual == expected
 
     def test_reader_find(self):
         persons_json_file = os.path.join(os.path.dirname(__file__), "persons.json")
         with StreamJSONReader(persons_json_file) as reader:
             reader_generator = reader.find()
-            obj_1 = next(reader_generator)
-            obj_2 = next(reader_generator)
+            actual1 = next(reader_generator)
+            actual2 = next(reader_generator)
 
-            assert obj_1 == {
-                "id": "0001",
-                "first_name": "John",
-                "last_name": "Doe",
-                "hobbies": [
-                    {"name": "photography"},
-                    {"name": "programming"},
-                    {"name": "hiking"},
-                ],
-            } and obj_2 == {
-                "id": "0002",
-                "first_name": "Jane",
-                "last_name": "Doe",
-                "hobbies": [{"name": "dancing"}],
-            }
+        expected1 = {
+            "id": "0001",
+            "first_name": "John",
+            "last_name": "Doe",
+            "hobbies": [
+                {"name": "photography"},
+                {"name": "programming"},
+                {"name": "hiking"},
+            ],
+        }
 
-    @pytest.fixture(scope="session", autouse=True)
-    def cleanup(self):
-        """
-        Delete file after tests are finished.
-        """
+        expected2 = {
+            "id": "0002",
+            "first_name": "Jane",
+            "last_name": "Doe",
+            "hobbies": [{"name": "dancing"}],
+        }
 
-        yield
-        if os.path.exists(tmp_json_file):
-            os.remove(tmp_json_file)
+        actual = (actual1, actual2)
+        expected = (expected1, expected2)
+
+        assert actual == expected
+
+
+@pytest.fixture(scope="session", autouse=True)
+def cleanup():
+
+    yield
+
+    try:
+        os.remove(tmp_json_file)
+    except (FileNotFoundError, PermissionError):
+        pass
