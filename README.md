@@ -11,13 +11,15 @@ memory, for example when you need to save large amounts of data from a database 
 
 Read objects from a JSON file using a stream. Does not require loading the whole JSON file in memory.
 
-## Install
+## 1. Install
 
-```console
+```bash
 pip install streamjson
 ```
 
-## How to write to JSON file
+## 2. How to use
+
+### 2.1 Write to JSON file
 
 Fetch data from a database or anywhere else and send to a JSON file. The send function takes in a dictionary or a list.
 A new file with the given name will be created, the root of the JSON file is an array by default.
@@ -33,7 +35,7 @@ with StreamJSONWriter('persons.json', indent=2) as writer:
         writer.send(person)
 ```
 
-persons.json:
+`persons.json`:
 
 ```JSON
 [
@@ -50,7 +52,7 @@ persons.json:
 ]
 ```
 
-## How to read from JSON file
+### 2.2 Read from JSON file
 
 The reader will stream each object from the JSON file.
 
